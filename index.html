@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>РемонтПро — ремонт квартир в Москве и Московской области</title>
+<meta name="description" content="Ремонт квартир под ключ или отдельные работы: сантехника, электрика, покраска стен, укладка плитки. Договор, фиксированная смета, гарантия.">
+<meta property="og:title" content="РемонтПро — ремонт квартир в Москве и области">
+<meta property="og:description" content="Ремонт под ключ или вызов мастера на одну задачу. Договор, фиксированная смета, гарантия.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231d4ed8'/%3E%3Cpath d='M28 66V44l22-16 22 16v22' fill='none' stroke='white' stroke-width='8' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ================= ТОКЕНЫ ================= */
+:root{
+  --white:#ffffff;
+  --bg:#f4f6fb;
+  --ink:#0a0e1a;
+  --muted:#5a6474;
+  --line:#e3e8f0;
+  --line-strong:#c9d2e2;
+
+  --blue:#1d4ed8;
+  --blue-bright:#2563eb;
+  --blue-hover:#1e3a8a;
+  --navy:#0b1a3a;
+  --navy-deep:#050f24;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-sharp:cubic-bezier(.76,0,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--blue);color:#fff}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.container{width:min(1240px,90%);margin-inline:auto}
+section[id]{scroll-margin-top:100px}
+
+h1,h2,h3,h4{
+  font-family:'Inter Tight',sans-serif;
+  letter-spacing:-.03em;
+  line-height:1.05;
+}
+
+/* ================= УТИЛИТЫ ================= */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:12px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:20px;
+}
+.eyebrow::before{
+  content:'';width:8px;height:8px;background:var(--blue);flex:none;
+}
+
+.section-line{
+  height:2px;background:var(--blue);width:100%;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1s var(--ease-sharp);
+}
+.section-line.in{transform:scaleX(1)}
+
+/* ================= КНОПКИ ================= */
+.btn{
+  position:relative;z-index:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 32px;font-family:inherit;
+  font-weight:700;font-size:14.5px;letter-spacing:.02em;
+  text-decoration:none;cursor:pointer;border:1px solid transparent;
+  overflow:hidden;white-space:nowrap;
+  transition:color .35s var(--ease-sharp),border-color .35s var(--ease-sharp),transform .35s var(--ease);
+}
+.btn::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  transform:translateX(-101%);
+  transition:transform .5s var(--ease-sharp);
+}
+.btn:hover::after{transform:translateX(0)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary::after{background:var(--blue-hover)}
+.btn-primary:hover{color:#fff}
+
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-outline::after{background:var(--blue)}
+.btn-outline:hover{color:#fff;border-color:var(--blue)}
+
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost::after{background:#fff}
+.btn-ghost:hover{color:var(--navy);border-color:#fff}
+
+.btn-sm{padding:12px 22px;font-size:13.5px}
+.btn-block{width:100%}
+
+/* ================= ШАПКА ================= */
+.header{
+  --hc:var(--ink);
+  position:fixed;top:0;left:0;right:0;z-index:120;
+  padding:22px 0;border-bottom:1px solid transparent;
+  transition:padding .3s var(--ease),background .3s,border-color .3s,backdrop-filter .3s,color .3s;
+}
+.header.scrolled{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:14px 0;border-bottom-color:var(--line);
+}
+.header .container{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  color:var(--hc);font-family:'Inter Tight',sans-serif;font-weight:800;
+  font-size:20px;letter-spacing:-.03em;transition:color .3s;
+}
+.logo-mark{
+  width:38px;height:38px;background:var(--blue);
+  display:grid;place-items:center;color:#fff;flex:none;
+  transition:background .3s;
+}
+.logo-mark svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.logo:hover .logo-mark{background:var(--blue-hover)}
+.logo .blue{color:var(--blue)}
+
+.nav{display:flex;gap:32px}
+.nav a{
+  color:var(--hc);text-decoration:none;font-size:14.5px;font-weight:600;
+  position:relative;padding:4px 0;transition:color .3s;
+}
+.nav a::after{
+  content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;
+  background:var(--blue);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease-sharp);
+}
+.nav a:hover{color:var(--blue)}
+.nav a:hover::after{transform:scaleX(1)}
+
+.header-actions{display:flex;align-items:center;gap:20px}
+.phone{
+  color:var(--hc);text-decoration:none;font-weight:700;font-size:14.5px;
+  white-space:nowrap;transition:color .3s;
+}
+.phone:hover{color:var(--blue)}
+
+.burger{
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  width:44px;height:44px;cursor:pointer;color:var(--hc);
+  background:transparent;border:1px solid var(--line-strong);transition:.3s;
+}
+.burger span{display:block;width:20px;height:2px;background:currentColor;transition:.3s var(--ease-sharp)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+body.menu-open{overflow:hidden}
+body.menu-open .header{background:transparent;--hc:#fff;border-bottom-color:transparent;backdrop-filter:none}
+body.menu-open .burger{border-color:rgba(255,255,255,.3);color:#fff}
+
+/* ================= МОБИЛЬНОЕ МЕНЮ ================= */
+.mobile-menu{
+  position:fixed;inset:0;z-index:110;background:var(--navy-deep);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 8% 48px;gap:4px;
+  transform:translateY(-100%);visibility:hidden;
+  transition:transform .55s var(--ease-sharp),visibility .55s;
+}
+.mobile-menu.open{transform:translateY(0);visibility:visible}
+.mobile-menu a.m-link{
+  font-family:'Inter Tight',sans-serif;font-size:clamp(1.6rem,6vw,2.2rem);
+  font-weight:800;letter-spacing:-.03em;color:#fff;text-decoration:none;
+  padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);
+  transition:color .2s;
+}
+.mobile-menu a.m-link:hover{color:var(--blue-bright)}
+.mm-foot{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+.mm-foot a{color:rgba(255,255,255,.8);text-decoration:none;font-weight:600}
+.mm-foot a:hover{color:var(--blue-bright)}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;background:#fff;color:var(--ink);
+  padding:170px 0 100px;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(29,78,216,.07) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(29,78,216,.07) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(ellipse at 55% 35%,#000 25%,transparent 78%);
+          mask-image:radial-gradient(ellipse at 55% 35%,#000 25%,transparent 78%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 16px;border:1px solid var(--line-strong);
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);background:#fff;
+}
+.hero-badge::before{
+  content:'';width:8px;height:8px;background:var(--blue);flex:none;
+}
+.hero h1{
+  margin-top:28px;font-weight:800;
+  font-size:clamp(2.2rem,5.6vw,4.6rem);
+  letter-spacing:-.04em;line-height:.98;
+}
+.hero h1 .accent{
+  position:relative;color:var(--blue);display:inline-block;
+}
+.hero h1 .accent::after{
+  content:'';position:absolute;left:0;right:0;bottom:-.06em;height:.09em;
+  background:var(--blue);transform:scaleX(0);transform-origin:left;
+  animation:underlineIn 1s 1s var(--ease-sharp) forwards;
+}
+@keyframes underlineIn{to{transform:scaleX(1)}}
+
+.hero-sub{
+  margin-top:28px;max-width:560px;
+  font-size:clamp(1rem,1.35vw,1.14rem);color:var(--muted);line-height:1.7;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-points{
+  display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:48px;
+  list-style:none;padding-top:28px;border-top:1px solid var(--line);
+}
+.hero-points li{
+  display:flex;align-items:center;gap:10px;
+  font-size:14px;font-weight:600;color:var(--ink);
+}
+.hero-points li::before{
+  content:'';width:8px;height:8px;background:var(--blue);flex:none;
+}
+
+/* Hero-панель со статами */
+.hero-panel{
+  position:relative;background:var(--blue);color:#fff;
+  padding:8px 44px;animation:panelIn 1s .3s var(--ease) both;
+}
+.hero-panel::before{
+  content:'';position:absolute;inset:-14px -14px 14px 14px;
+  border:1px solid rgba(29,78,216,.35);z-index:-1;pointer-events:none;
+  animation:panelOutline 1s .6s var(--ease) both;
+}
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(30px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+@keyframes panelOutline{
+  from{opacity:0;transform:translate(-10px,10px)}
+  to{opacity:1;transform:none}
+}
+.stat{
+  padding:32px 0;border-bottom:1px solid rgba(255,255,255,.18);
+}
+.stat:last-child{border-bottom:none}
+.stat-num{
+  font-family:'Inter Tight',sans-serif;font-weight:800;
+  font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;letter-spacing:-.04em;
+  display:inline-block;
+}
+.stat-plus{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.2rem);color:rgba(255,255,255,.7);vertical-align:top}
+.stat-label{
+  display:block;margin-top:8px;font-size:13.5px;font-weight:600;
+  letter-spacing:.02em;color:rgba(255,255,255,.72);line-height:1.5;
+}
+
+/* Hero анимация появления */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-badge{animation:fadeUp .8s .05s var(--ease) both}
+.hero h1{animation:fadeUp .8s .15s var(--ease) both}
+.hero-sub{animation:fadeUp .8s .3s var(--ease) both}
+.hero-actions{animation:fadeUp .8s .45s var(--ease) both}
+.hero-points{animation:fadeUp .8s .6s var(--ease) both}
+
+/* ================= СЕКЦИИ ================= */
+.section{padding:110px 0;position:relative}
+.section-head{max-width:720px;margin-bottom:60px}
+.section-head h2{
+  font-size:clamp(1.9rem,4vw,3.2rem);font-weight:800;
+}
+.section-head p{margin-top:22px;color:var(--muted);font-size:17px;max-width:580px}
+
+/* Раскрытие заголовка */
+.reveal-clip{
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .9s var(--ease-sharp);
+}
+.reveal-clip.in{clip-path:inset(0 0 0 0)}
+
+/* ================= УСЛУГИ ================= */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.service-card{
+  position:relative;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:40px 34px;display:flex;flex-direction:column;
+  transition:background .4s var(--ease),transform .4s var(--ease);
+  overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-sharp);
+}
+.service-card:hover{background:var(--bg)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card .icon{
+  width:52px;height:52px;margin-bottom:28px;
+  background:var(--bg);color:var(--blue);
+  display:grid;place-items:center;flex:none;
+  transition:background .35s,color .35s;
+}
+.service-card:hover .icon{background:var(--blue);color:#fff}
+.icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.service-card h3{
+  font-size:1.15rem;font-weight:700;margin-bottom:12px;letter-spacing:-.02em;
+}
+.service-card p{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.card-link{
+  margin-top:auto;display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink);
+}
+.card-link span{color:var(--blue);transition:transform .35s var(--ease-sharp)}
+.card-link:hover span{transform:translateX(6px)}
+
+/* ================= ТЁМНАЯ СЕКЦИЯ ================= */
+.dark-section{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.dark-section::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(37,99,235,.10) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(37,99,235,.10) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(ellipse at 30% 20%,#000 10%,transparent 70%);
+          mask-image:radial-gradient(ellipse at 30% 20%,#000 10%,transparent 70%);
+}
+.dark-section > .container{position:relative;z-index:1}
+.dark-section h2{color:#fff}
+.dark-section p{color:rgba(255,255,255,.65)}
+.dark-section .eyebrow{color:var(--blue-bright)}
+.dark-section .eyebrow::before{background:var(--blue-bright)}
+
+/* ================= ПОЧЕМУ МЫ ================= */
+.why-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.why-left p{margin-top:24px;font-size:16px;line-height:1.75}
+.why-left .btn{margin-top:36px}
+.why-item{
+  display:grid;grid-template-columns:56px 1fr;gap:22px;
+  padding:28px 0;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.why-item:first-child{padding-top:0}
+.why-item:last-child{border-bottom:none;padding-bottom:0}
+.why-item .icon{
+  width:56px;height:56px;flex:none;
+  background:rgba(37,99,235,.16);color:var(--blue-bright);
+  display:grid;place-items:center;
+}
+.why-item .icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.why-item h3{font-size:1.08rem;font-weight:700;margin-bottom:6px;color:#fff;letter-spacing:-.01em}
+.why-item p{font-size:14.5px;line-height:1.65}
+
+/* ================= ЭТАПЫ ================= */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.step{
+  position:relative;padding:40px 30px 40px 0;border-right:1px solid var(--line);
+  transition:background .3s;
+}
+.step:last-child{border-right:none}
+.step:first-child{padding-left:0}
+.step:not(:first-child){padding-left:30px}
+.step:hover{background:var(--bg)}
+.step-num{
+  display:block;font-family:'Inter Tight',sans-serif;font-weight:800;
+  font-size:3.4rem;line-height:1;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.5px var(--blue);
+  margin-bottom:24px;transition:color .3s var(--ease);
+}
+.step:hover .step-num{color:var(--blue);-webkit-text-stroke:1.5px var(--blue)}
+.step h3{font-size:1.05rem;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.step p{color:var(--muted);font-size:14.5px;line-height:1.6}
+
+/* ================= ЦЕНЫ ================= */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.price-card{
+  position:relative;background:#fff;border:1px solid var(--line-strong);
+  padding:44px 36px;display:flex;flex-direction:column;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;
+}
+.price-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px -40px rgba(10,14,26,.5);
+  border-color:var(--blue);
+}
+.price-card h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.price-card .price{
+  font-family:'Inter Tight',sans-serif;font-weight:800;
+  font-size:clamp(1.8rem,2.6vw,2.3rem);letter-spacing:-.03em;
+  margin:18px 0 6px;line-height:1.05;
+}
+.price-card .price span{
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+  color:var(--muted);letter-spacing:0;
+}
+.price-card ul{list-style:none;margin:28px 0 32px;display:flex;flex-direction:column;gap:14px}
+.price-card li{
+  display:flex;gap:12px;align-items:flex-start;
+  font-size:14.5px;color:var(--muted);line-height:1.5;
+}
+.price-card li::before{
+  content:'';width:8px;height:8px;background:var(--blue);flex:none;margin-top:7px;
+}
+.price-card .btn{margin-top:auto}
+.price-card.popular{
+  background:var(--navy);border-color:var(--navy);color:#fff;
+  transform:translateY(-10px);
+}
+.price-card.popular:hover{transform:translateY(-16px)}
+.price-card.popular h3{color:#fff}
+.price-card.popular .price span{color:rgba(255,255,255,.55)}
+.price-card.popular li{color:rgba(255,255,255,.72)}
+.price-card.popular li::before{background:var(--blue-bright)}
+.badge{
+  position:absolute;top:0;right:0;
+  background:var(--blue-bright);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;padding:9px 16px;
+}
+.price-card.popular .btn-outline{border-color:rgba(255,255,255,.3);color:#fff}
+.price-card.popular .btn-outline::after{background:#fff}
+.price-card.popular .btn-outline:hover{color:var(--navy);border-color:#fff}
+.price-note{margin-top:32px;font-size:14px;color:var(--muted)}
+
+/* ================= КОНТАКТЫ ================= */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.contact-info h2{margin-bottom:24px;font-size:clamp(1.9rem,3.6vw,2.8rem);color:#fff}
+.contact-info > p{font-size:16px;line-height:1.75;max-width:440px}
+.contact-lines{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+.contact-lines a{
+  display:flex;align-items:center;gap:14px;text-decoration:none;
+  color:#fff;font-weight:700;letter-spacing:-.01em;
+  transition:color .2s;
+}
+.contact-lines a:hover{color:var(--blue-bright)}
+.contact-lines .big{
+  font-family:'Inter Tight',sans-serif;font-weight:800;
+  font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:-.02em;
+}
+.contact-lines .mail{font-size:16px;font-weight:600;color:rgba(255,255,255,.82)}
+.contact-lines svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--blue-bright);stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.social{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;text-decoration:none;
+  border:1px solid rgba(255,255,255,.18);color:#fff;
+  font-weight:700;font-size:13.5px;letter-spacing:.02em;
+  transition:.3s var(--ease);
+}
+.social:hover{background:var(--blue-bright);border-color:var(--blue-bright)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+
+.form-card{
+  background:#fff;color:var(--ink);padding:44px 40px;
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.7);
+  position:relative;
+}
+.form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--blue);
+}
+.form-card h3{
+  font-size:1.35rem;font-weight:800;margin-bottom:8px;letter-spacing:-.02em;
+}
+.form-card > p{font-size:14px;color:var(--muted);margin-bottom:28px}
+.field{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.field label{
+  font-size:11.5px;font-weight:800;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.field input,.field select,.field textarea{
+  font-family:inherit;font-size:15px;color:var(--ink);
+  padding:15px 16px;border:1px solid var(--line-strong);
+  background:#fafbfe;outline:none;width:100%;
+  transition:border-color .25s,box-shadow .25s,background .25s;
+}
+.field textarea{resize:vertical;min-height:88px}
+.field select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a6474' stroke-width='2.4' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;padding-right:44px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--blue);background:#fff;
+  box-shadow:0 0 0 3px rgba(29,78,216,.12);
+}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.6}
+.form-note.sent{color:#1a7f4b;font-weight:700}
+
+/* ================= ПОДВАЛ ================= */
+.footer{
+  background:var(--navy-deep);color:rgba(255,255,255,.62);
+  padding:70px 0 34px;font-size:14.5px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px}
+.footer .logo{color:#fff;margin-bottom:22px}
+.footer .logo-mark{background:var(--blue-bright)}
+.footer p{max-width:320px;line-height:1.7}
+.footer h4{
+  font-family:'Inter',sans-serif;font-size:12px;text-transform:uppercase;
+  letter-spacing:.16em;color:#fff;font-weight:800;margin-bottom:22px;
+}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links a{color:rgba(255,255,255,.62);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blue-bright)}
+.footer-bottom{
+  margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  font-size:13px;color:rgba(255,255,255,.4);
+}
+
+/* ================= МОБИЛЬНАЯ ПАНЕЛЬ ================= */
+.mobile-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:130;gap:10px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:var(--navy-deep);
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.mobile-bar .btn{flex:1;padding:14px 12px;font-size:13.5px}
+
+/* ================= ПОЯВЛЕНИЕ ================= */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+}
+.reveal.in{opacity:1;transform:none}
+
+.services-grid > .reveal:nth-child(2){transition-delay:.08s}
+.services-grid > .reveal:nth-child(3){transition-delay:.16s}
+.services-grid > .reveal:nth-child(4){transition-delay:.24s}
+.services-grid > .reveal:nth-child(5){transition-delay:.32s}
+.services-grid > .reveal:nth-child(6){transition-delay:.40s}
+
+.price-grid > .reveal:nth-child(2){transition-delay:.1s}
+.price-grid > .reveal:nth-child(3){transition-delay:.2s}
+
+.process-grid > .reveal:nth-child(2){transition-delay:.1s}
+.process-grid > .reveal:nth-child(3){transition-delay:.2s}
+.process-grid > .reveal:nth-child(4){transition-delay:.3s}
+
+.why-list > .reveal:nth-child(2){transition-delay:.1s}
+.why-list > .reveal:nth-child(3){transition-delay:.2s}
+.why-list > .reveal:nth-child(4){transition-delay:.3s}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width:1080px){
+  .nav{display:none}
+  .header .phone{display:none}
+  .burger{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:56px}
+  .hero-panel{max-width:520px}
+  .why-grid{grid-template-columns:1fr;gap:52px}
+  .contact-grid{grid-template-columns:1fr;gap:52px}
+}
+@media (max-width:980px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .price-card.popular{transform:none}
+  .price-card.popular:hover{transform:translateY(-6px)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:none}
+  .step:nth-child(3){padding-left:0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media (max-width:768px){
+  .mobile-bar{display:flex}
+  body{padding-bottom:80px}
+  .section{padding:80px 0}
+  .hero{padding:150px 0 80px}
+  .hero-actions .btn{flex:1 1 100%}
+  .form-card{padding:32px 24px}
+  .hero-panel{padding:4px 30px}
+}
+@media (max-width:640px){
+  .services-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr}
+  .step{padding:32px 0!important;border-right:none}
+  .footer-grid{grid-template-columns:1fr}
+  .header .btn-sm{display:none}
+  .hero-badge{font-size:10.5px;padding:8px 12px}
+  .hero h1{font-size:clamp(2rem,10vw,3rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal,.reveal-clip{opacity:1;transform:none;clip-path:none}
+  .section-line{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="РемонтПро — на главную">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+      </span>
+      Ремонт<span class="blue">Про</span>
+    </a>
+
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#why">Почему мы</a>
+      <a href="#process">Как работаем</a>
+      <a href="#prices">Цены</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+79991234567" class="phone">+7 (999) 123-45-67</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Заявка</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= МОБИЛЬНОЕ МЕНЮ ================= -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="m-link">Услуги</a>
+  <a href="#why" class="m-link">Почему мы</a>
+  <a href="#process" class="m-link">Как работаем</a>
+  <a href="#prices" class="m-link">Цены</a>
+  <a href="#contact" class="m-link">Контакты</a>
+  <div class="mm-foot">
+    <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+    <a href="mailto:remont@yandex.ru">remont@yandex.ru</a>
+    <a href="https://t.me/remontpro" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://max.ru/remontpro" target="_blank" rel="noopener">Max</a>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-left">
+      <span class="hero-badge">Москва и Московская область</span>
+      <h1>Ремонт квартир<br>без <span class="accent">головной боли</span></h1>
+      <p class="hero-sub">
+        Полный ремонт под ключ или отдельный мастер на одну задачу: сантехника,
+        электрика, покраска стен, укладка плитки. Работаем по договору,
+        с понятной сметой и гарантией на все работы.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Рассчитать стоимость →</a>
+        <a href="tel:+79991234567" class="btn btn-outline">Позвонить</a>
+      </div>
+      <ul class="hero-points">
+        <li>Свои проверенные мастера</li>
+        <li>Смета за 1 день</li>
+        <li>Гарантия на работы</li>
+      </ul>
+    </div>
+
+    <aside class="hero-panel">
+      <div class="stat">
+        <span class="stat-num" data-count="12">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">лет опыта в ремонте</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="500">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">квартир отремонтировано</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="5">0</span>
+        <span class="stat-label">лет гарантии на работы</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= УСЛУГИ ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal-clip">Услуги</span>
+      <h2 class="reveal-clip">Всё — от одной розетки до ремонта под ключ</h2>
+      <div class="section-line" style="margin-top:32px"></div>
+      <p class="reveal">Выберите полный ремонт квартиры или вызовите мастера на конкретную
+         задачу. Стоимость и сроки фиксируем в договоре до начала работ.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
+        </div>
+        <h3>Ремонт под ключ</h3>
+        <p>Полный цикл: демонтаж, черновая и чистовая отделка. Один договор, одна смета и один ответственный за результат.</p>
+        <a href="#contact" class="card-link">Оставить заявку <span>→</span></a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2.7s6 6.3 6 10.3a6 6 0 1 1-12 0c0-4 6-10.3 6-10.3z"/></svg>
+        </div>
+        <h3>Сантехника</h3>
+        <p>Замена труб и разводка, установка ванн, унитазов, смесителей, устранение протечек. Аккуратно и без сюрпризов.</p>
+        <a href="#contact" class="card-link">Оставить заявку <span>→</span></a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        </div>
+        <h3>Электрика</h3>
+        <p>Разводка проводки, сборка щитков, розетки, выключатели и освещение. Всё по нормам безопасности.</p>
+        <a href="#contact" class="card-link">Оставить заявку <span>→</span></a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="6"/><path d="M17 7h3v5h-7v3"/><rect x="11" y="15" width="4" height="6"/></svg>
+        </div>
+        <h3>Покраска стен и потолков</h3>
+        <p>Шпаклёвка, грунтовка и покраска — ровные стены и аккуратные углы. Подберём и нанесём покрытие.</p>
+        <a href="#contact" class="card-link">Оставить заявку <span>→</span></a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>
+        </div>
+        <h3>Укладка плитки</h3>
+        <p>Плитка и керамогранит в ванной, на кухне и в коридоре. Ровные швы, точная подрезка, чистовая затирка.</p>
+        <a href="#contact" class="card-link">Оставить заявку <span>→</span></a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-2.2 2.5-2.5z"/></svg>
+        </div>
+        <h3>Мелкие работы</h3>
+        <p>Повесить полку, заменить розетку, собрать мебель, подкрасить стену. Выезд мастера на одну задачу.</p>
+        <a href="#contact" class="card-link">Оставить заявку <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПОЧЕМУ МЫ ================= -->
+<section class="section dark-section" id="why">
+  <div class="container why-grid">
+    <div class="why-left">
+      <span class="eyebrow reveal-clip">Почему мы</span>
+      <h2 class="reveal-clip">Небольшая команда,<br>которая отвечает<br>за результат</h2>
+      <div class="section-line" style="margin-top:32px"></div>
+      <p class="reveal">Мы не посредники: сантехник и электрик — наши мастера, а отделочников
+         подбираем под задачу и контролируем лично. Поэтому за качество
+         отвечаем своим именем, а не «партнёрами».</p>
+      <a href="#contact" class="btn btn-primary reveal">Обсудить проект →</a>
+    </div>
+
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </div>
+        <div>
+          <h3>Договор и фиксированная смета</h3>
+          <p>Стоимость и сроки прописываем до начала работ. Без «внезапных» доплат по ходу ремонта.</p>
+        </div>
+      </div>
+
+      <div class="why-item reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9"/></svg>
+        </div>
+        <div>
+          <h3>Свои мастера</h3>
+          <p>Сантехник и электрик — в штате. Отделочников проверяем лично и закрепляем за объектом.</p>
+        </div>
+      </div>
+
+      <div class="why-item reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h3>Гарантия на работы</h3>
+          <p>Даём гарантию на все выполненные работы и устраняем замечания за свой счёт.</p>
+        </div>
+      </div>
+
+      <div class="why-item reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <h3>Работаем в Москве и области</h3>
+          <p>Приезжаем на замер в удобное время, включая выходные. Соблюдаем сроки и чистоту.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЭТАПЫ ================= -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal-clip">Как работаем</span>
+      <h2 class="reveal-clip">Четыре шага до готовой квартиры</h2>
+      <div class="section-line" style="margin-top:32px"></div>
+      <p class="reveal">Прозрачный процесс без сюрпризов: вы всегда знаете, что происходит
+         на объекте и сколько это стоит.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Заявка</h3>
+        <p>Звоните или оставляете заявку на сайте. Уточняем задачу и отвечаем на вопросы.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h3>Замер и смета</h3>
+        <p>Бесплатно приезжаем на объект, замеряем и составляем подробную смету за 1 день.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h3>Ремонт</h3>
+        <p>Работаем по договору и согласованному графику. Держим вас в курсе на каждом этапе.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">04</span>
+        <h3>Приёмка и гарантия</h3>
+        <p>Принимаете работу, получаете гарантию и рекомендации по уходу за покрытиями.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЦЕНЫ ================= -->
+<section class="section" id="prices">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal-clip">Цены</span>
+      <h2 class="reveal-clip">Понятные цены без скрытых доплат</h2>
+      <div class="section-line" style="margin-top:32px"></div>
+      <p class="reveal">Ниже — ориентировочная стоимость работ за м². Точную смету
+         составляем после бесплатного замера и фиксируем в договоре.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>Косметический</h3>
+        <div class="price">от 4 900 ₽ <span>/ м²</span></div>
+        <ul>
+          <li>Обои и покраска стен</li>
+          <li>Замена напольного покрытия</li>
+          <li>Покраска потолков</li>
+          <li>Мелкий ремонт и замена фурнитуры</li>
+          <li>Срок — от 2 недель</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-block">Выбрать</a>
+      </div>
+
+      <div class="price-card popular reveal">
+        <span class="badge">Хит</span>
+        <h3>Капитальный</h3>
+        <div class="price">от 8 900 ₽ <span>/ м²</span></div>
+        <ul>
+          <li>Демонтаж и черновые работы</li>
+          <li>Замена электрики и сантехники</li>
+          <li>Штукатурка и стяжка</li>
+          <li>Чистовая отделка</li>
+          <li>Срок — от 1,5 месяцев</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-block">Выбрать</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Под ключ</h3>
+        <div class="price">от 13 000 ₽ <span>/ м²</span></div>
+        <ul>
+          <li>Всё из капитального ремонта</li>
+          <li>Помощь с материалами</li>
+          <li>Дизайн-решения и подбор</li>
+          <li>Полная уборка после ремонта</li>
+          <li>Срок — от 2 месяцев</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-block">Выбрать</a>
+      </div>
+    </div>
+
+    <p class="price-note reveal">Нужна одна услуга? Стоимость отдельного мастера рассчитаем
+       индивидуально — просто опишите задачу в заявке.</p>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section class="section dark-section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow reveal-clip">Контакты</span>
+      <h2 class="reveal-clip">Оставьте заявку —<br>перезвоним<br>в течение 15 минут</h2>
+      <div class="section-line" style="margin-top:32px"></div>
+      <p class="reveal">Расскажите, что нужно сделать. Подскажем по срокам и цене,
+         договоримся о бесплатном замере в удобное время.</p>
+
+      <div class="contact-lines reveal">
+        <a href="tel:+79991234567">
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span class="big">+7 (999) 123-45-67</span>
+        </a>
+        <a href="mailto:remont@yandex.ru" class="mail">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>
+          remont@yandex.ru
+        </a>
+      </div>
+
+      <div class="socials reveal">
+        <a class="social" href="https://max.ru/remontpro" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Max
+        </a>
+        <a class="social" href="https://t.me/remontpro" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+          Telegram
+        </a>
+        <a class="social" href="mailto:remont@yandex.ru">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>
+          Почта
+        </a>
+      </div>
+    </div>
+
+    <form class="form-card reveal" id="orderForm" novalidate>
+      <h3>Заявка на ремонт</h3>
+      <p>Заполните форму — и мы свяжемся с вами.</p>
+
+      <div class="field">
+        <label for="name">Как к вам обращаться</label>
+        <input id="name" name="name" type="text" placeholder="Ваше имя" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+      </div>
+
+      <div class="field">
+        <label for="service">Что нужно сделать</label>
+        <select id="service" name="service">
+          <option>Ремонт под ключ</option>
+          <option>Сантехника</option>
+          <option>Электрика</option>
+          <option>Покраска стен и потолков</option>
+          <option>Укладка плитки</option>
+          <option>Мелкие работы</option>
+          <option>Другое</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" rows="3" placeholder="Адрес, площадь, сроки…"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
+         Заявка откроется в вашей почтовой программе — просто отправьте письмо.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+          </span>
+          Ремонт<span class="blue">Про</span>
+        </a>
+        <p>Ремонт квартир в Москве и Московской области. Работаем по договору,
+           с фиксированной сметой и гарантией на все работы.</p>
+      </div>
+
+      <div>
+        <h4>Навигация</h4>
+        <div class="footer-links">
+          <a href="#services">Услуги</a>
+          <a href="#why">Почему мы</a>
+          <a href="#process">Как работаем</a>
+          <a href="#prices">Цены</a>
+          <a href="#contact">Контакты</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Связаться</h4>
+        <div class="footer-links">
+          <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+          <a href="mailto:remont@yandex.ru">remont@yandex.ru</a>
+          <a href="https://max.ru/remontpro" target="_blank" rel="noopener">Max</a>
+          <a href="https://t.me/remontpro" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> РемонтПро. Все права защищены.</span>
+      <span>Москва и Московская область</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= МОБИЛЬНАЯ ПАНЕЛЬ ================= -->
+<div class="mobile-bar">
+  <a href="tel:+79991234567" class="btn btn-primary">Позвонить</a>
+  <a href="https://t.me/remontpro" target="_blank" rel="noopener" class="btn btn-ghost">Telegram</a>
+</div>
+
+<script>
+/* ---------- Шапка при скролле ---------- */
+const header = document.getElementById('header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ---------- Мобильное меню ---------- */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function closeMenu(){
+  mobileMenu.classList.remove('open');
+  burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+  document.body.classList.remove('menu-open');
+}
+
+burger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  burger.classList.toggle('open', isOpen);
+  burger.setAttribute('aria-expanded', String(isOpen));
+  document.body.classList.toggle('menu-open', isOpen);
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+/* ---------- Появление секций ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+
+document.querySelectorAll('.reveal, .reveal-clip, .section-line').forEach(el => io.observe(el));
+
+/* ---------- Счётчики в hero ---------- */
+function animateCount(el, target){
+  const duration = 1600;
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const statIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10) || 0;
+      animateCount(el, target);
+      statIO.unobserve(el);
+    }
+  });
+}, {threshold: 0.5});
+
+document.querySelectorAll('.stat-num').forEach(el => statIO.observe(el));
+
+/* ---------- Форма заявки (mailto) ---------- */
+const form = document.getElementById('orderForm');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const name = form.elements['name'].value.trim();
+  const phone = form.elements['phone'].value.trim();
+  const service = form.elements['service'].value;
+  const comment = form.elements['comment'].value.trim();
+  const note = form.querySelector('.form-note');
+
+  if (!name || !phone) {
+    note.textContent = 'Пожалуйста, укажите имя и телефон — так мы сможем с вами связаться.';
+    note.classList.remove('sent');
+    return;
+  }
+
+  const subject = encodeURIComponent('Заявка на ремонт с сайта');
+  const body = encodeURIComponent(
+    'Имя: ' + name + '\n' +
+    'Телефон: ' + phone + '\n' +
+    'Услуга: ' + service + '\n' +
+    'Комментарий: ' + (comment || '—')
+  );
+
+  window.location.href = 'mailto:remont@yandex.ru?subject=' + subject + '&body=' + body;
+
+  note.textContent = 'Спасибо! Сейчас откроется почтовая программа — отправьте письмо, и мы свяжемся с вами.';
+  note.classList.add('sent');
+});
+
+/* ---------- Год в подвале ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
